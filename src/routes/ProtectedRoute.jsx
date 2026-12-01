@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect } from "react";
 import { Navigate, Outlet } from "react-router-dom";
 import { onAuthStateChanged, signOut } from "firebase/auth";
@@ -8,28 +9,31 @@ const ProtectedRoute = () => {
   const [authState, setAuthState] = useState(null);
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, async (user) => {
-      if (!user) {
-        setAuthState(false);
-        return;
-      }
-
-      try {
-        // Refresh user data
-        await user.reload();
-
-        if (!user.emailVerified) {
-          await signOut(auth);
+    const unsubscribe = onAuthStateChanged(
+      auth,
+      async (user) => {
+        if (!user) {
           setAuthState(false);
           return;
         }
 
-        setAuthState(true);
-      } catch (error) {
-        console.error(error);
-        setAuthState(false);
+        try {
+          await user.reload();
+
+          if (!user.emailVerified) {
+            await signOut(auth);
+            setAuthState(false);
+            return;
+          }
+
+          setAuthState(true);
+
+        } catch (error) {
+          console.error("Authentication error:", error);
+          setAuthState(false);
+        }
       }
-    });
+    );
 
     return () => unsubscribe();
   }, []);
@@ -37,7 +41,11 @@ const ProtectedRoute = () => {
   if (authState === null) {
     return (
       <div className="min-h-screen bg-[#f7ede2] flex flex-col items-center justify-center gap-3">
-        <Loader2 className="animate-spin text-[#e9967a]" size={32} />
+        <Loader2
+          className="animate-spin text-[#e9967a]"
+          size={32}
+        />
+
         <span className="text-xs font-black uppercase tracking-widest text-[#1f1916]/60">
           Syncing Security Vault...
         </span>
@@ -45,7 +53,9 @@ const ProtectedRoute = () => {
     );
   }
 
-  return authState ? <Outlet /> : <Navigate to="/login" replace />;
+  return authState
+    ? <Outlet />
+    : <Navigate to="/login" replace />;
 };
 
 export default ProtectedRoute;

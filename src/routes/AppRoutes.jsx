@@ -1,4 +1,6 @@
+
 import { HashRouter as Router, Routes, Route } from "react-router-dom";
+
 import MainLayout from "../layouts/MainLayout";
 import ProtectedRoute from "./ProtectedRoute";
 
@@ -7,7 +9,10 @@ import Home from "../pages/Home";
 import Login from "../pages/login";
 import Register from "../pages/Register";
 
-// Protected Vault Content Pages
+// AI Assistant
+import AIAssistant from "../pages/AIAssistant";
+
+// Protected Pages
 import About from "../pages/About";
 import Services from "../pages/Services";
 import GstQuotation from "../pages/GstQuotation";
@@ -37,48 +42,123 @@ const AppRoutes = () => {
     <Router>
       <Routes>
         <Route element={<MainLayout />}>
-          
-          {/* ================= PUBLIC PATHS ================= */}
+
+          {/* PUBLIC ROUTES */}
           <Route path="/" element={<Home />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
-          
-          {/* ================= SECURE PATHS (REQUIRES LOGIN) ================= */}
+
+          {/* PROTECTED ROUTES */}
           <Route element={<ProtectedRoute />}>
+
+            {/* AI ASSISTANT */}
+            <Route
+              path="/ai-assistant"
+              element={<AIAssistant />}
+            />
+
             <Route path="/about" element={<About />} />
             <Route path="/services" element={<Services />} />
             <Route path="/gst-quotation" element={<GstQuotation />} />
             <Route path="/knowledge" element={<Knowledge />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/minimum-wages" element={<MinimumWages />} />
-            <Route path="/ComplianceRetainership" element={<ComplianceRetainership />} />
-            <Route path="/StrategicAdvisory" element={<StrategicAdvisory />} />
-            <Route path="/ComplianceAudit" element={<ComplianceAudit />} />
-            <Route path="/EstablishmentSetup" element={<EstablishmentSetup />} />
-            <Route path="/LabourCodeTransition" element={<LabourCodeTransition />} />
-            <Route path="/PayrollStructuring" element={<PayrollStructuring />} />
-            <Route path="/LabourLawAdvisory" element={<LabourLawAdvisory />} />
-            <Route path="/PFESICCompliance" element={<PFESICCompliance />} />
-            <Route path="/ContractLabourCompliance" element={<ContractLabourCompliance />} />
-            <Route path="/AuditInspectionReadiness" element={<AuditInspectionReadiness />} />
-            <Route path="/LabourCodeAdvisory" element={<LabourCodeAdvisory />} />
-            <Route path="/MinimumWagesLookup" element={<MinimumWagesLookup />} />
-            
-            {/* CENTRAL LAWS */}
-            <Route path="/library/:slug" element={<WageCodeDetails />} />
-            
-            {/* MAIN SHOPS & ESTABLISHMENTS CONTENT PAGE */}
-            <Route path="/ShopsEstablishmentsDetails/:slug" element={<ShopsEstablishmentsDetails />} />
-            <Route path="/elibrary/:slug" element={<ShopsEstablishmentsDetails />} />
-            
-            {/* TAX & WELFARE */}
-            <Route path="/ProfessionalTaxCompliance" element={<ProfessionalTaxCompliance />} />
-            <Route path="/LabourWelfareFundCompliance" element={<LabourWelfareFundCompliance />} />
-            
-            {/* STATE SPECIFIC EXCEL-STYLE COMPLIANCE GRIDS */}
-            <Route path="/compliance/state/:slug" element={<StateComplianceTable />} />
-          </Route>
 
+            <Route
+              path="/ComplianceRetainership"
+              element={<ComplianceRetainership />}
+            />
+
+            <Route
+              path="/StrategicAdvisory"
+              element={<StrategicAdvisory />}
+            />
+
+            <Route
+              path="/ComplianceAudit"
+              element={<ComplianceAudit />}
+            />
+
+            <Route
+              path="/EstablishmentSetup"
+              element={<EstablishmentSetup />}
+            />
+
+            <Route
+              path="/LabourCodeTransition"
+              element={<LabourCodeTransition />}
+            />
+
+            <Route
+              path="/PayrollStructuring"
+              element={<PayrollStructuring />}
+            />
+
+            <Route
+              path="/LabourLawAdvisory"
+              element={<LabourLawAdvisory />}
+            />
+
+            <Route
+              path="/PFESICCompliance"
+              element={<PFESICCompliance />}
+            />
+
+            <Route
+              path="/ContractLabourCompliance"
+              element={<ContractLabourCompliance />}
+            />
+
+            <Route
+              path="/AuditInspectionReadiness"
+              element={<AuditInspectionReadiness />}
+            />
+
+            <Route
+              path="/LabourCodeAdvisory"
+              element={<LabourCodeAdvisory />}
+            />
+
+            <Route
+              path="/MinimumWagesLookup"
+              element={<MinimumWagesLookup />}
+            />
+
+            {/* CENTRAL LAWS */}
+            <Route
+              path="/library/:slug"
+              element={<WageCodeDetails />}
+            />
+
+            {/* SHOPS & ESTABLISHMENTS */}
+            <Route
+              path="/ShopsEstablishmentsDetails/:slug"
+              element={<ShopsEstablishmentsDetails />}
+            />
+
+            <Route
+              path="/elibrary/:slug"
+              element={<ShopsEstablishmentsDetails />}
+            />
+
+            {/* TAX & WELFARE */}
+            <Route
+              path="/ProfessionalTaxCompliance"
+              element={<ProfessionalTaxCompliance />}
+            />
+
+            <Route
+              path="/LabourWelfareFundCompliance"
+              element={<LabourWelfareFundCompliance />}
+            />
+
+            {/* STATE COMPLIANCE */}
+            <Route
+              path="/compliance/state/:slug"
+              element={<StateComplianceTable />}
+            />
+
+          </Route>
         </Route>
       </Routes>
     </Router>
