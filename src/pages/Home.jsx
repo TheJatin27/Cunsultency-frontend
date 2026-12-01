@@ -5,7 +5,8 @@ import { collection, query, orderBy, onSnapshot } from 'firebase/firestore';
 import { 
   Calendar, ChartLine, Shield, Users, Search, 
   CheckCircle, FileText, Scale, Mail, Phone, 
-  TrendingUp, Calculator, AlertTriangle, Cpu, ArrowRight
+  TrendingUp, Calculator, AlertTriangle, Cpu, ArrowRight,
+  MessageSquare
 } from 'lucide-react';
 
 const DynamicButton = ({ children, onClick, variant = 'primary', className = '' }) => {
@@ -338,11 +339,8 @@ const LabourforgeCinematic = () => {
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-1">
-            <DynamicButton onClick={() => handleServiceClick('/book-consultation')}>
-              <Calendar size={14} /> Book a Consultation <ArrowRight size={14} className="ml-1" />
-            </DynamicButton>
-            <DynamicButton variant="secondary" onClick={() => localScrollTo('matrix-dashboard')}>
-              Explore Focus Areas
+            <DynamicButton onClick={() => { window.location.href = 'https://labourforge.co.in/#/ai-assistant'; }}>
+              <MessageSquare size={14} /> Chat with AI <ArrowRight size={14} className="ml-1" />
             </DynamicButton>
           </div>
         </div>
